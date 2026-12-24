@@ -1,0 +1,7 @@
+node_modules/
+db.config.local.json
+.env
+knowledge/
+*.log
+__pycache__/
+*.pyc

@@ -1,0 +1,55 @@
+<!--
+  ILLUSTRATIVE EXPLORER LAYOUT SKELETON.
+  - Single-grid explorer: <Rows>/<Cols> directly under BravoExplorerControl (no <Items>).
+  - <Styles> must come BEFORE <Cols>.
+  - TextAlign on grid columns uses 9-direction values inside <Style>.
+  - Navigator is a sibling AFTER </panelExplorer>.
+-->
+<root>
+  <panelExplorer>
+    <Dock>Fill</Dock>
+    <Controls>
+      <grdMain>
+        <Assembly>Bravo.DataExplorer</Assembly>
+        <ClassName>BravoExplorerControl</ClassName>
+        <DataMember>Ct</DataMember>
+        <Dock>Fill</Dock>
+        <Rows>
+          <Row_0><Height>26</Height></Row_0>
+        </Rows>
+        <Styles>
+          <Style_Status>
+            <Name>ApprovalStatus</Name>
+            <Expr>IIF(ApprovalStatus='4','ForeColor:22,163,74;','IIF(ApprovalStatus='0','ForeColor:220,38,38;',''))</Expr>
+          </Style_Status>
+          <Style_Amount>
+            <Name>TotalAmount</Name>
+            <Expr>'TextAlign:RightTop;Format:N0;'</Expr>
+          </Style_Amount>
+        </Styles>
+        <Cols>
+          <Col_DocNo>
+            <Text>Doc No.</Text>
+            <Width>120</Width>
+            <Style>TextAlign:LeftTop;Font:Segoe UI,8.25pt,style=Bold;</Style>
+          </Col_DocNo>
+          <Col_DocDate>
+            <Text>Date</Text>
+            <Width>90</Width>
+            <Style>TextAlign:CenterTop;Font:Segoe UI,8.25pt;Format:dd/MM/yyyy;</Style>
+          </Col_DocDate>
+          <Col_ApprovalStatus>
+            <Text>Status</Text>
+            <Width>80</Width>
+            <Style>TextAlign:CenterTop;Font:Segoe UI,8.25pt;</Style>
+          </Col_ApprovalStatus>
+          <Col_TotalAmount>
+            <Text>Amount</Text>
+            <Width>110</Width>
+            <Style>TextAlign:RightTop;Font:Segoe UI,8.25pt;Format:N0;</Style>
+          </Col_TotalAmount>
+        </Cols>
+      </grdMain>
+    </Controls>
+  </panelExplorer>
+</root>

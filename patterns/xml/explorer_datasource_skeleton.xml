@@ -1,0 +1,40 @@
+<!--
+  ILLUSTRATIVE EXPLORER DATASOURCE SKELETON.
+  - Prefer ONE root table so New/F2 stays enabled.
+  - Include DocDateTmp and approval columns when standard Delete validator expects them.
+  - Navigator group collection is a sibling at the end of TableCollection (Type=Binding).
+-->
+<root>
+  <TableCollection>
+    <ParentTable>
+      <Name>vB30MyDoc_Explore</Name>
+      <Alias>Ct</Alias>
+      <Columns>Ct.*, Ct.DocDate AS DocDateTmp</Columns>
+      <FilterKey>Ct.IsActive = 1</FilterKey>
+      <Sort>DocDate DESC, DocNo DESC</Sort>
+    </ParentTable>
+
+    <!-- Group tabs / status nodes -->
+    <GroupTable>
+      <Name>vB30MyDoc_StatusGroups_EXT</Name>
+      <Alias>Grp</Alias>
+      <Group>StatusGroup</Group>
+      <FilterKey>Ct.IsActive = 1 AND Ct.StatusGroup = {=ISNULL(Grp.StatusGroup,0)}</FilterKey>
+    </GroupTable>
+
+    <!-- Binding navigator collection (read-only, sibling at the end) -->
+    <DeptNode>
+      <Name>vB20DeptTreeEXT</Name>
+      <Alias>DeptNode</Alias>
+      <Type>Binding</Type>
+      <Columns>DeptNodeId, ParentId, NodeName, ItemCount</Columns>
+      <FilterKey>DeptNode.IsActive = 1</FilterKey>
+    </DeptNode>
+  </TableCollection>
+
+  <CommandValidators>
+    <Delete>
+      <Expr>DocStatus=9 OR Empty(RowId_DocProcess) OR ApprovalStatus IS NULL OR ApprovalStatus IN ('0','1')</Expr>
+    </Delete>
+  </CommandValidators>
+</root>

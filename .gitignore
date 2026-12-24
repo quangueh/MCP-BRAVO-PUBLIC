@@ -1,0 +1,19 @@
+# Local secrets / config
+db.config.local.json
+tools/db.config.local.json
+.env
+*.local.json
+.mcp.json
+.claude/settings.json
+
+# Dependencies / snapshots
+node_modules/
+tools/node_modules/
+tools/knowledge/
+knowledge/local_snapshot/
+__pycache__/
+*.pyc
+
+# OS noise
+Thumbs.db
+Desktop.ini

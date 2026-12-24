@@ -1,0 +1,77 @@
+<!--
+  ILLUSTRATIVE SKELETON ONLY.
+  Bravo layout XML schema varies by version; copy the real structure from a working production layout
+  in your database before using this as a template.
+
+  Notes baked into this example:
+  - Label and input are interleaved in document order (lbl X -> txt X) so validation captions are correct.
+  - Label sits on its own row above the input (avoids auto ordinal prefix and clipped labels).
+  - BravoDataLabel has no <TextAlign> (only 9-direction values are accepted; Left/Center/Right crashes).
+  - Styles (when present in a grid) must appear BEFORE Cols.
+-->
+<root>
+  <panelEditor>
+    <Rows>
+      <Row_0><Height>150</Height></Row_0>
+      <Row_1 />
+    </Rows>
+    <Cols>
+      <Col_0><Percent>100</Percent></Col_0>
+    </Cols>
+    <Controls>
+      <pnlHero>
+        <Assembly>Bravo.DataEditor</Assembly>
+        <ClassName>BravoPanel</ClassName>
+        <Dock>Fill</Dock>
+        <Row>0</Row>
+        <Column>0</Column>
+        <BackColor>248,250,252</BackColor>
+        <Controls>
+          <lblAccent>
+            <ClassName>BravoLabel</ClassName>
+            <Height>4</Height>
+            <BackColor>37,99,235</BackColor>
+          </lblAccent>
+          <lblTitle>
+            <ClassName>BravoLabel</ClassName>
+            <Text>My document</Text>
+            <Style>Font:Segoe UI,13pt,style=Bold;ForeColor:30,41,59;</Style>
+          </lblTitle>
+          <lblSubtitle>
+            <ClassName>BravoLabel</ClassName>
+            <Text>Short description shown under the title</Text>
+            <Style>ForeColor:100,116,139;Font:,8.25pt,style=Italic;</Style>
+          </lblSubtitle>
+        </Controls>
+      </pnlHero>
+
+      <lblDocNo>
+        <ClassName>BravoLabel</ClassName>
+        <Text>Document no.</Text>
+        <Row>1</Row><Column>0</Column>
+        <AutoSize>True</AutoSize>
+      </lblDocNo>
+      <txtDocNo>
+        <Assembly>Bravo.DataEditor</Assembly>
+        <ClassName>BravoTextBox</ClassName>
+        <DataMember>DocNo</DataMember>
+        <Row>2</Row><Column>0</Column>
+        <TextAlign>Left</TextAlign>
+      </txtDocNo>
+
+      <lblDocDate>
+        <ClassName>BravoLabel</ClassName>
+        <Text>Document date</Text>
+        <Row>3</Row><Column>0</Column>
+        <AutoSize>True</AutoSize>
+      </lblDocDate>
+      <dtDocDate>
+        <Assembly>Bravo.DataEditor</Assembly>
+        <ClassName>BravoDateInputBox</ClassName>
+        <DataMember>DocDate</DataMember>
+        <Row>4</Row><Column>0</Column>
+        <TextAlign>Center</TextAlign>
+      </dtDocDate>
+    </Controls>
+  </panelEditor>
+</root>

@@ -1,0 +1,325 @@
+
+
+=== PAGE 1 ===
+TÀI LIỆU KỸ THUẬT
+ĐÍNH KÈM FILE
+
+
+=== PAGE 2 ===
+MỤC LỤC
+A. Cơ chế hoạt động của Đính kèm file ...............................................................................................4
+B. Hướng dẫn khai báo .........................................................................................................................4
+I. Khai báo Upload file file trên các chứng từ/ tài liệu kinh doanh ..................................... 4
+1. sCột FileName khai báo........................................................................................... 4
+2. FileHandle ............................................................................................................... 6
+2.1 AllowFileType ......................................................................................................................6
+2.2 FileSizeLimit ........................................................................................................................6
+2.3 DialogFileFilter.....................................................................................................................7
+2.4 FileOverwriteOption ............................................................................................................8
+2.5 DisplayFileNameOnly .........................................................................................................9
+2.6. DestinationFolder ............................................................................................................ 10
+2.7. selectedMembers............................................................................................................ 10
+2.8. FileAccessMode .............................................................................................................. 11
+2.9. VisibleColumns................................................................................................................ 12
+2.10. DownloadExpr ............................................................................................................... 12
+2.11. UploadExpr .................................................................................................................... 13
+II. Khai báo tải file tài liệu trên giao diện explore ............................................................... 13
+III. Khai báo control: BravoUploadFileBox ........................................................................ 14
+IV. Khai báo control: BravoPictureInputBox ...................................................................... 14
+V. Khai báo control: BravoPictureInputBox ....................................................................... 15
+VI. Khai báo hiển thị file ảnh trên Explore ......................................................................... 16
+VII. Khai báo hiển thị file ảnh trên mẫu in ......................................................................... 17
+VIII. Khai báo ảnh chữ ký trên mẫu in .............................................................................. 17
+3
+
+
+=== PAGE 3 ===
+A. Cơ chế hoạt động của Đính kèm file
+− Chuyển lưu dữ liệu files dạng binary thành dạng URL file path.
+− Upload file: Sẽ được lưu vào thư mục đã cấu hình khi cài đặt Backend (mặc định sẽ là
+wwwroot tại thư mục cài Backend).
+− Download file, View file: Sử dụng URL file path.
+− Hỗ trợ cơ chế lấy ảnh thumbnail cho mục đích tối ưu hiệu năng và băng thông mạng.
+B. Hướng dẫn khai báo
+Cơ sở dữ liệu bảng lưu file đính kèm, ví dụ bảng: B20FileStore thêm các cột:
+Tên cột Kiểu dữ liệu
+FileName
+nvarchar(512)
+FilePath
+nvarchar(MAX)
+FileSize
+numeric(18, 0)
+LastUploaded
+datetime
+FileNameWithoutExtension
+nvarchar(512)
+FileExtension
+nvarchar(32)
+I. Khai báo Upload file file trên các chứng từ/ tài liệu kinh doanh
+1. sCột FileName khai báo
+Ý nghĩa các thẻ trong FileName
+Cú pháp:
+<FileName>
+<FileHandle>
+<AllowFileType>All</AllowFileType>
+<FileSizeLimit>8388608</FileSizeLimit>
+<DialogFileFilter>DocumentFiles,ImageFiles</DialogFileFilter>
+<FileOverwriteOption>Overwrite</FileOverwriteOption>
+<DisplayFileNameOnly>True</DisplayFileNameOnly>
+4
+
+
+=== PAGE 4 ===
+<DestinationFolder>CONFIG('M_DefaultSubFolder_Data') + '/' +
+NEWID()</DestinationFolder>
+<selectedMembers>
+<FileSize>FileSize</FileSize>
+<FileReadTimeUTC>LastUploaded</FileReadTimeUTC>
+<FileNameWithoutExtension>FileNameWithoutExtension</FileNameWithoutExtensio
+n>
+<FileExtension>FileExtension</FileExtension>
+</selectedMembers>
+</FileHandle>
+…..
+</FileName>
+Ý nghĩa các thẻ trong FileHandle
+Tên thẻ Ý nghĩa
+AllowFileType Khai báo cho phép chọn loại đính kèm file hay đính kèm link tài liệu
+Khai báo dung lượng file tối đa, mặc định tối đa 2MB, có thể khai
+FileSizeLimit
+báo tùy biến
+DialogFileFilter Loại file được phép Upload cho phép khai báo list
+FileOverwriteOption Khai báo cho phép ghi đè/ không ghi đè/ Ghi đè tự động đổi tên file
+Khai báo có hiển thị đường dẫn thư mục file đính kèm, mặc định =
+DisplayFileNameOnly
+False
+Khai báo thư mục đính kèm file cộng thêm, mặc định thư mục đính
+DestinationFolder
+khai báo của backend
+Khai báo cột hiển thị, mặc định chỉ hiển thị Upload (khi thêm mới),
+VisibleColumns F3 hiển thị Upload, Download, cho phép khai báo danh sách cột
+hiển thị.
+5
+
+
+=== PAGE 5 ===
+selectedMembers Khai báo danh sách cột chọn
+FileAccessMode Truy cập file có được phép public hay không
+2. FileHandle
+2.1 AllowFileType
+Ý nghĩa: Khai báo: AllowFileType cho phép chọn loại đính kèm file hay đính kèm link tài liệu
+Các giá trị nhận của AllowFileType: File|Url|All, giá trị mặc định là File
+Giá trị nhận Ý nghĩa
+File Chỉ đính kèm file tài liệu, mặc định là File
+Url Đính kèm link tài liệu/Đường dẫn file tài liệu
+All Cho phép đính kèm cả file tài liệu và link tài liệu
+Ví dụ khai báo: <AllowFileType>All</AllowFileType>
+Được phép đính kèm cả file tài liệu và link tài liệu
+Trên chương trình khi kích vào nút Upload file sẽ hiển thị
+2.2 FileSizeLimit
+Ý nghĩa: Khai báo dung lượng file tối đa, mặc định tối đa 2MB, có thể khai báo tùy biến
+6
+
+
+=== PAGE 6 ===
+Các giá trị nhận của FileSizeLimit. File được quy đổi từ byte.
+Ví dụ khai báo: <FileSizeLimit>8388608</FileSizeLimit>
+Chỉ được đính kèm file tài liệu có giới hạn không vượt quá 8388608 byte = 8MB
+2.3 DialogFileFilter
+Ý nghĩa: Loại file được phép Upload cho phép khai báo list
+Giá trị nhận Ý nghĩa
+DocumentFiles Chỉ đính kèm file tài liệu. Danh sách file hỗ trợ:
+txt,doc,docx,xml,xls,xlsx,pdf
+ImageFiles Chỉ đính kèm file ảnh. Danh sách file hỗ trợ:
+pnsg,jpeg,png,svg,webp,gif,json,Rpx,H.265,3GPP,ASF
+VideoFiles Chỉ đính kèm file video. Danh sách file hỗ trợ:
+MP4,AVI,VOB,MOV,WMV
+ImageFiles ,VideoFiles Cho phép đính kèm file ảnh, file video
+AllFiles Cho phép đính kèm các loại file Backend hỗ trợ
+- Danh sách file hỗ trợ Upload từ BackEnd:
+txt,doc,docx,xml,xls,xlsx,pdf,jpg,jpeg,png,svg,webp,gif,json,Rpx,H.265,3GPP,ASF,MP4,AVI,
+VOB,MOV,WMV,ttf,zip,rar
+Ví dụ: Danh mục vật tư khai báo tab Tài liệu đính kèm chỉ cho phép Upload Ảnh và video
+<DialogFileFilter>ImageFiles,VideoFiles</DialogFileFilter>
+7
+
+
+=== PAGE 7 ===
+2.4 FileOverwriteOption
+Ý nghĩa: Khai báo cho phép ghi đè/ không ghi đè/ Ghi đè tự động đổi tên file
+Giá trị nhận Ý nghĩa
+Overwrite Cho phép ghi đè file tài liệu khi đính kèm lại file cũ
+NoOverwrite Không cho phép ghi đè file tài liệu khi đính kèm lại file cũ
+AutoRename Cho phép ghi đè file tài liệu khi đính kèm lại file cũ và tự động đổi
+tên file (cộng thêm đuôi tự tăng số như khi copy/paste trùng file)
+Ví dụ: Danh mục vật tư khai báo:
+<FileOverwriteOption>AutoRename</FileOverwriteOption>
+<DisplayFileNameOnly>True</DisplayFileNameOnly>
+<DestinationFolder>'demo/Anh_DinhKem'</DestinationFolder>
+Khi upload lại file đã có trên SubFolder đính kèm sẽ tự động tăng số tiếp theo
+8
+
+
+=== PAGE 8 ===
+2.5 DisplayFileNameOnly
+Ý nghĩa: Khai báo chỉ hiển thị tên file đính kèm (không bao gồm đường dẫn)
+Giá trị nhận Ý nghĩa
+True Giá trị mặc định = True, Khai báo chỉ hiển thị tên file đính kèm
+(không bao gồm đường dẫn)
+False Cột tên file hiển thị có bao gồm đường dẫn
+Ví dụ: Khai báo
+<DisplayFileNameOnly>False</DisplayFileNameOnly>
+<DestinationFolder>'demo/DinhKemFile'</DestinationFolder>
+Cột Tài liệu/Liên kết sẽ hiển thị như hình:
+9
+
+
+=== PAGE 9 ===
+2.6. DestinationFolder
+Ý nghĩa: Khai báo thư mục đính kèm file cộng thêm, mặc định thư mục đính khai báo của
+backend
+Ví dụ trên phiếu thu khai báo:
+Khai báo thư mục con của file đính kèm trên phiếu thu là thư mục khai báo trong tham số hệ
+thống
+2.7. selectedMembers
+Ý nghĩa: Khai báo danh sách trả về sau khi upload file thành công
+Ví dụ: <selectedMembers>
+<FileSize>FileSize</FileSize>
+<FileReadTimeUTC>LastUploaded</FileReadTimeUTC>
+<FileNameWithoutExtension>FileNameWithoutExtension</FileNameWithoutExtension>
+<FileExtension>FileExtension</FileExtension>
+</selectedMembers>
+Khai báo trên trả về Tên file+ Dung lượng file upload+ Thời gian sửa đổi gần nhất
+10
+
+
+=== PAGE 10 ===
+2.8. FileAccessMode
+Ý nghĩa: Đường dẫn truy cập file có được phép public hay không
+Lưu ý: khai báo FileAccessMode cần được khai báo đồng bộ cả ở explore và editor.
+Giá trị nhận Ý nghĩa
+Private Giá trị mặc định = Private, Đường dẫn link đính kèm yêu cầu phải
+có quyền mới xem được, phải có token hợp lệ mới xem được
+Public Đường link đính kèm ai cũng có thể xem được
+Link gắn kèm Url sẽ gắn thêm Pub, khi mở link ai cũng có thể sẽ
+xem được file.
+Ví dụ: https://files.example.com/pub/demo/DinhKemFile/IN_pdf_4.pdf
+Lấy chuỗi liên kết từ kết nối BackEnd + SubFolder của file đính kèm
+11
+
+
+=== PAGE 11 ===
+Ví dụ: Đính kèm file IN_pdf_4.pdf
+Thì đường link public sẽ là: https://files.example.com/pub/demo/DinhKemFile/IN_pdf_4.pdf
+Bất kỳ ai có đường link trên cũng mở được file đính kèm đã Upload.ss
+2.9. VisibleColumns
+Ý nghĩa: Đường dẫn truy cập file có được phép public hay không
+Giá trị nhận Ý nghĩa
+None Không hiển thị cột Upload/Download, Preview
+Download Chỉ hiển thị cột Download
+Upload Chỉ hiển thị cột Upload
+Preview Hiển thị cột xem file tài liệu
+All Hiển thị tất cả các cột: Upload/Download/Preview
+2.10. DownloadExpr
+Ý nghĩa: Khai báo điều kiện tải file
+Ví dụ: Khai báo: <DownloadExpr>!Empty(RecruitExamId)</DownloadExpr>
+12
+
+
+=== PAGE 12 ===
+Ví dụ khai báo trên màn hình Cập nhật lịch phỏng vấn - thi tuyển, chỉ hiển thị Nút Dowload file
+khi có dữ liệu ô Bài thi
+2.11. UploadExpr
+Ý nghĩa: Khai báo điều kiện hiển thị cột Upload file
+Ví dụ: Khai báo: <UploadExpr>!Empty(RecruitExamId)</UploadExpr>
+Ví dụ khai báo trên màn hình Cập nhật lịch phỏng vấn - thi tuyển, chỉ hiển thị Nút Upload file
+khi có dữ liệu ô Bài thi.
+II. Khai báo tải file tài liệu trên giao diện explore
+Hướng dẫn khai báo:
+<FileName>ss
+<FileHandle>
+<VisibleColumns>Download,Preview</VisibleColumns>
+<DisplayFileNameOnly>False</DisplayFileNameOnly>
+</FileHandle>
+Ý nghĩa: các thẻ tương tự như khai báo ở editor của form cập nhật phiếu thu.
+- Danh sách file hỗ trợ preview: txt,doc,docx,xml,xls,xlsx,pdf,jpg,jpeg,png, mp3, mp4
+13
+
+
+=== PAGE 13 ===
+III. Khai báo control: BravoUploadFileBox
+Hướng dẫn khai báo:
+<txtFileQuestion>
+<ClassName>BravoUploadFileBox</ClassName>
+<Assembly>Bravo.LayoutEngine</Assembly>
+<nFileSizeLimit>8388608</nFileSizeLimit>
+<dialogFileFilter>DocumentFiles,ImageFiles</dialogFileFilter>
+<FileOverwriteOption>Overwrite</FileOverwriteOption>
+<DestinationFolder>CONFIG('M_DefaultSubFolder_Data') + '/' +
+NEWID()</DestinationFolder>
+<DisplayFileNameOnly>True</DisplayFileNameOnly>
+<DataMember>FileQuestion</DataMember>
+</txtFileQuestion>
+Ý nghĩa các thẻ: tương tự phần khai báo FileHandle
+Lưu ý: bắt buộc có thẻ DataMember để lưu đường dẫn chứa tên file ảnh
+IV. Khai báo control: BravoPictureInputBox
+Hướng dẫn khai báo
+<ClassName>BravoPictureInputBox</ClassName>
+14
+
+
+=== PAGE 14 ===
+<DataMember>FileName</DataMember>
+<FileSizeLimit>5242880</FileSizeLimit>
+<FileOverwriteOption>AutoRename</FileOverwriteOption>
+<DestinationFolder>'_Sys/Ewallet'</DestinationFolder>
+Ý nghĩa các thẻ: tương tự phần khai báo FileHandle
+Lưu ý: bắt buộc có thẻ DataMember để lưu đường dẫn chứa tên file ảnh
+Ví dụ hiển thị logo trên Danh mục ví điện tử
+V. Khai báo control: BravoPictureInputBox
+Hướng dẫn khai báo
+<ClassName>BravoPictureEditor</ClassName>
+<DataMember>FileName</DataMember>
+<FileSizeLimit>5242880</FileSizeLimit>
+<FileOverwriteOption>Overwrite</FileOverwriteOption>
+<DestinationFolder>CONFIG('M_DefaultSubFolder_Data') + '/' +
+NEWID()</DestinationFolder>
+Ý nghĩa các thẻ: tương tự phần khai báo FileHandle
+Lưu ý: bắt buộc có thẻ DataMember để lưu đường dẫn chứa tên file ảnh
+15
+
+
+=== PAGE 15 ===
+ss
+VI. Khai báo hiển thị file ảnh trên Explore
+Hướng dẫn khai báo:
+<FileName>
+<Width>150</Width>
+<Style>Format:"img";ImageAlign:Scale;</Style>
+<Rows>
+<Row_0>
+<Text>
+<Vietnamese>Logo</Vietnamese>
+<English>Logo</English>
+<Japanese>ロゴ</Japanese>
+<Chinese>商标</Chinese>
+<Korean>심벌 마크</Korean>
+</Text>
+</Row_0>
+</Rows>
+16
+
+
+=== PAGE 16 ===
+</FileName>
+Ví dụ trên danh mục ngân hàng
+VII. Khai báo hiển thị file ảnh trên mẫu in
+Ví dụ khai báo Logo đính kèm trên mẫu in UNC
+VIII. Khai báo ảnh chữ ký trên mẫu in
+Ví dụ khai báo trên mẫu in phiếu thu
+17
+
+
+=== PAGE 17 ===
+Khai báo layout:
+18

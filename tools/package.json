@@ -1,0 +1,12 @@
+{
+  "name": "bravo-knowledge-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanitized, config-driven helper scripts for reading Bravo metadata (read-only) and validating/importing layout XML.",
+  "main": "query.js",
+  "type": "commonjs",
+  "dependencies": {
+    "adm-zip": "^0.5.18",
+    "mssql": "^12.7.0"
+  }
+}

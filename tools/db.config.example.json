@@ -1,0 +1,16 @@
+{
+  "server": "<SQL_SERVER_HOST>",
+  "port": 1433,
+  "user": "<SQL_USER>",
+  "password": "<SQL_PASSWORD>",
+  "options": {
+    "trustServerCertificate": true,
+    "encrypt": false
+  },
+  "requestTimeout": 300000,
+  "connectionTimeout": 30000,
+  "databases": {
+    "config": "<ConfigDb>",
+    "data": "<DataDb>"
+  }
+}
