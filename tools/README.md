@@ -14,6 +14,7 @@ cp db.config.example.json db.config.local.json
 ```
 
 `db.config.local.json` is listed in `.gitignore` — never commit it.
+MCP users: see `mcp.json.example` for a generic read-only SQL MCP server config (copy to a local git-ignored file).
 
 ## Scripts
 

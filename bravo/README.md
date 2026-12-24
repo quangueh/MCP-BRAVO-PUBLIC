@@ -22,6 +22,7 @@ connection strings, no real schema dumps, and no customer-specific business logi
 11. [`10-errors-troubleshooting.md`](10-errors-troubleshooting.md) — symptom → cause → fix catalog.
 12. [`11-delivery-playbook.md`](11-delivery-playbook.md) — how to package, validate and hand over a change safely.
 13. [`12-glossary.md`](12-glossary.md) — terms and abbreviations.
+14. [`13-live-database-workflow.md`](13-live-database-workflow.md) — how an AI with a read-only SQL connection scans and understands a specific Bravo database using `tools/` + this knowledge base.
 
 Also in this repository:
 
@@ -31,6 +32,7 @@ Also in this repository:
 - `../reference/bravo10-docs-text/` — plain-text extracts of the official "Bravo 10 Technical Documentation"
   (Editor, Datasource, Explorer, Reporter, Dashboard, AttachFile, Diagram, DLL Editor). Very detailed property
   references; use them when you need the full property list of a control or tag.
+- `../reference/bravo10-technical-pdf/` — the original PDF versions of the same Bravo 10 technical documentation.
 - `../reference/themes/` — sample `.bravotheme` files and palette notes.
 - `../patterns/` — reusable, sanitized templates (SQL, XML, Python validator).
 - `../output/` — conventions and templates for a safe delivery package.

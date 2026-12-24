@@ -14,6 +14,7 @@ A curated, **sanitized** knowledge repository for developers and AI agents worki
 | [`bravo/00-ai-quickstart.md`](bravo/00-ai-quickstart.md) | **AI agents: read this first.** Mental model, non-negotiable rules, reading order. |
 | [`docs/`](docs/) | Conceptual design documentation for a Bravo layout generator (BLG): layout/datasource XML taxonomy, metadata model, relation handling, SQL generation, UI/UX. Useful broad reference; field-verified behaviour lives in `bravo/`. |
 | [`reference/bravo10-docs-text/`](reference/bravo10-docs-text/) | Plain-text extracts of the official *Bravo 10 Technical Documentation* (Editor, Datasource, Explorer, Reporter, Dashboard, AttachFile, Diagram, DLL Editor) — exhaustive property references in Vietnamese. |
+| [`reference/bravo10-technical-pdf/`](reference/bravo10-technical-pdf/) | Original PDF files of the Bravo 10 technical documentation (Editor, Datasource, Explorer, Reporter, Dashboard, AttachFile, Diagram, DLL Editor). |
 | [`reference/themes/`](reference/themes/) | Sample `.bravotheme` XML palettes and notes. |
 | [`patterns/`](patterns/) | Sanitized reusable templates: idempotent SQL scripts, XML layout/datasource skeletons, and a Python XML validator. |
 | [`output/`](output/) | Delivery package conventions and README template (no real customer packages). |
@@ -28,6 +29,9 @@ A curated, **sanitized** knowledge repository for developers and AI agents worki
 4. Use templates in `patterns/` as a starting point, then adapt to the real target system by inspecting its schema/XML.
 5. Follow the delivery checklist in [`bravo/11-delivery-playbook.md`](bravo/11-delivery-playbook.md) and validate XML with
    `patterns/python/validate_bravo_xml.py` before handing anything over.
+6. If you are given a read-only SQL connection to a real Bravo database, follow
+   [`bravo/13-live-database-workflow.md`](bravo/13-live-database-workflow.md): configure `tools/db.config.local.json`,
+   run the snapshot scripts in `tools/`, then read the extracted schema/definitions/layouts together with this knowledge.
 
 ## Ground rules (summary)
 

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mssql": {
+      "command": "npx",
+      "args": ["-y", "mcp-mssql-readonly"],
+      "env": {
+        "MSSQL_CONNECTION_STRING": "Server=<SQL_SERVER_HOST>,<PORT>;Database=<ConfigDb>;User Id=<SQL_USER>;Password=<SQL_PASSWORD>;TrustServerCertificate=True;"
+      }
+    }
+  }
+}

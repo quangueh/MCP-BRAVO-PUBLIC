@@ -56,6 +56,9 @@ Important consequences are described in `01-platform-architecture.md` and `03-da
 
 ## First moves on a new task
 
+0. **If you have a SQL connection to a real Bravo instance**, see `13-live-database-workflow.md`: configure
+   `tools/db.config.local.json` and run the read-only snapshot scripts (`extract_schema.js`, `sync_all.js --no-data`,
+   `extract_layouts.js`) to extract that site's schema, object definitions and layout XML before reasoning about it.
 1. Identify the object types involved: form (`B00Command` + `B00Layout`), datasource, tables, views, procedures,
    lookups (`B00Lookup`), report templates (`B00ReportTemplate`), workflow (`B20DocProcess*`).
 2. Inspect the offline knowledge dump (or exported XML definitions) before deciding anything. Check real column
